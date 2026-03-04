@@ -1,0 +1,269 @@
+{
+  "name": "Send Messages Tool",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "3cb95efc-eec8-4135-9fc7-bad2c703d34b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        64
+      ],
+      "id": "24d76cb0-c1d6-470d-acbb-d23f1c93d718",
+      "name": "Wait",
+      "webhookId": "20cc28bf-9b79-4995-b3ae-c803c3421a22"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "581877381684738",
+        "recipientPhoneNumber": "={{ $('When Executed by Another Workflow').item.json['To Phone Number'] }}",
+        "textBody": "Whatsapp Bulk Messages sent",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        -192
+      ],
+      "id": "316d57ca-7d27-4791-ab44-9030438a05c1",
+      "name": "Send message",
+      "webhookId": "4cbd8fca-7be3-4f7b-ae03-d2f84e42de31",
+      "executeOnce": true,
+      "credentials": {
+        "whatsAppApi": {
+          "id": "lL1GgrllRKYWJV0E",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{phone-number-id}}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $json['To Phone Number'] }}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"{{ $('When Executed by Another Workflow').item.json['Template Name'] }}\",\n    \"language\": {\n      \"code\": \"en_US\"\n    },\n    \"components\": [\n      {\n        \"type\": \"header\",\n        \"parameters\": [\n          {\n            \"type\": \"text\",\n            \"parameter_name\": \"1\",\n            \"text\": \"{{ $json.Name }}\"\n          }\n        ]\n      }\n    ]\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        64,
+        0
+      ],
+      "id": "02d1d138-8159-49dd-9a05-74ea755a834a",
+      "name": "Send Template",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "To Phone Number"
+            },
+            {
+              "name": "Template Name"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -608,
+        0
+      ],
+      "id": "c0a2fe64-f2a1-4f02-a271-1555f4ad4cf6",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "15uPBlZRzfmaQxS6FdfS7J9nKwpN-m50HfkIxZk3cTmQ",
+          "mode": "list",
+          "cachedResultName": "Bulk Message Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15uPBlZRzfmaQxS6FdfS7J9nKwpN-m50HfkIxZk3cTmQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15uPBlZRzfmaQxS6FdfS7J9nKwpN-m50HfkIxZk3cTmQ/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Requested Phone Number",
+              "lookupValue": "={{ $json[\"To Phone Number\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "cdcac25b-1a4f-43f8-9d38-6821697c8947",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "value": "15uPBlZRzfmaQxS6FdfS7J9nKwpN-m50HfkIxZk3cTmQ",
+          "mode": "list",
+          "cachedResultName": "Bulk Message Agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15uPBlZRzfmaQxS6FdfS7J9nKwpN-m50HfkIxZk3cTmQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15uPBlZRzfmaQxS6FdfS7J9nKwpN-m50HfkIxZk3cTmQ/edit#gid=0"
+        },
+        "numberToDelete": "={{ $('Get row(s) in sheet').all().length }}"
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        -192
+      ],
+      "id": "c1cc53fa-8d35-4ff7-bb0c-649ca111aed5",
+      "name": "Delete rows or columns from sheet",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Delete rows or columns from sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Template": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete rows or columns from sheet": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "071df92c-c334-4ceb-83ed-4ce54740dddb",
+  "meta": {
+    "instanceId": "68aa8f5167608c6b5afee3b968be4726e841213c8d18a3c66cddf36d2bf3bb5a"
+  },
+  "id": "jO3KDPhm25IjoaLe",
+  "tags": []
+}
