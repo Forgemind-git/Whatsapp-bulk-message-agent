@@ -25,13 +25,27 @@ If your business already uses the **WhatsApp Business On-Premise API** and wants
 
 ### Important Requirements for Coexistence
 
-1. **Official Meta Tech Partner Required** - You **must** work with an official Meta Business Partner (also known as a Meta Tech Provider or BSP) to enable coexistence on your account. This cannot be self-served. The Tech Partner will handle the provisioning, configuration, and onboarding of your number onto the coexistence setup.
+1. **Official Meta Tech Partner Required** - You **must** work with a verified Meta Business Partner (also known as a Meta Tech Provider or BSP) to enable coexistence on your account. This cannot be self-served. The Tech Partner handles provisioning, configuration, and onboarding of your number onto the coexistence setup.
 
 2. **Number Onboarding** - Your WhatsApp Business phone number must be properly onboarded through the Tech Partner. This involves registering the number with the Cloud API while maintaining the existing On-Premise connection. The Tech Partner manages this process end-to-end, including verification and approval from Meta.
 
-3. **Migration Planning** - Coexistence is intended as a transitional state. Work with your Tech Partner to plan a timeline for fully migrating to the Cloud API.
+3. **Migration Planning** - Coexistence is intended as a transitional state. Work with your Tech Partner to plan a clear timeline for fully migrating to the Cloud API.
 
-If you do not currently have a Meta Tech Partner, you can find one through the [Meta Partner Directory](https://www.facebook.com/business/partner-directory).
+### Need Help? ForgeMind AI Is a Verified Meta Tech Partner
+
+**ForgeMind AI** is an official, verified Meta Tech Partner. We specialize in helping businesses get up and running with the WhatsApp Business Cloud API and Coexistence API. Our services include:
+
+- **Coexistence API Access** - We can provision and enable the Coexistence API for your business, allowing you to run Cloud API alongside your existing On-Premise setup.
+- **Number Onboarding** - We handle the full onboarding process for your WhatsApp Business numbers, including registration, verification, and Meta approval.
+- **Cloud API Migration** - We guide your business through a smooth transition from On-Premise to the Cloud API with zero downtime.
+- **Bulk Messaging Setup** - We help you configure compliant, high-volume messaging workflows using approved message templates and best practices.
+- **Ongoing Support** - From quality rating management to scaling your messaging tiers, we provide hands-on support to keep your operations running smoothly.
+
+**Ready to get started? Reach out to us directly:**
+
+- Email: **forgemind.business@gmail.com**
+- YouTube: [ForgeMindAI](https://www.youtube.com/@forgemindai)
+- Instagram: [forgemind_ai](https://www.instagram.com/forgemind_ai/reels/)
 
 ---
 
